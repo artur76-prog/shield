@@ -1,0 +1,75 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Цифровой щит</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--v:#8b5cf6;--b:#3b82f6;--s:#c9cede}
+body{margin:0;padding-top:env(safe-area-inset-top,0);background:#000;color:#fff;font:17px/1.45 Onest,system-ui,sans-serif}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 5% 5%,#7c3aedaa,transparent 45%),radial-gradient(circle at 100% 55%,#2563eb99,transparent 45%),radial-gradient(circle at 15% 100%,#a855f766,transparent 40%),radial-gradient(circle at 90% 0,#c9cede44,transparent 28%),#000}
+main{max-width:480px;margin:auto;padding:20px 16px 110px}
+h1{font-size:40px;font-weight:800;text-align:center;margin:6px 0 18px}h2{margin:0 0 8px}
+.glass,button,input:not(.sw),nav{background:linear-gradient(160deg,#ffffff26,#ffffff0a);border:1px solid #ffffff33;box-shadow:inset 0 1px 0 #ffffff55,0 14px 34px #0008;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.glass{border-radius:32px;padding:20px;margin:12px 0}
+button{font:600 17px Onest,system-ui,sans-serif;color:#fff;border-radius:99px;padding:14px 16px;cursor:pointer;flex:1}
+button:active{transform:scale(.96)}.pri{background:linear-gradient(135deg,var(--v),var(--b))}:focus-visible{outline:2px solid #fff}
+.row{display:flex;gap:10px;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border-radius:30px;text-align:left;padding:18px}.tile small{display:block;font-weight:400;color:var(--s)}
+.ic{display:grid;place-items:center;width:52px;height:52px;border-radius:18px;font-size:26px;margin-bottom:10px;background:linear-gradient(135deg,var(--v),var(--b))}
+.ring{width:150px;height:150px;border-radius:50%;margin:8px auto 18px;display:grid;place-items:center;font-size:38px;font-weight:800;background:radial-gradient(closest-side,#0d0820 78%,transparent 80%),conic-gradient(var(--v),var(--b) var(--p),#ffffff22 0)}
+.bar{height:8px;border-radius:9px;background:#ffffff22;overflow:hidden;margin:12px 0}.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--v),var(--b),var(--s))}
+.bub{padding:12px 16px;border-radius:22px 22px 22px 6px;background:#ffffff1f;margin:8px 40px 8px 0;animation:pop .3s}
+.me{margin:8px 0 8px 80px;border-radius:22px 22px 6px 22px;background:linear-gradient(135deg,var(--v),var(--b))}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.w{cursor:pointer;border:0;background:none;color:inherit;font:inherit;padding:2px 0;text-align:left;border-bottom:1px dashed #ffffff55}.w.hit{background:#f43f5e88;border-radius:8px}
+input:not(.sw){width:100%;box-sizing:border-box;font:600 19px Onest,system-ui,sans-serif;color:#fff;border-radius:99px;padding:16px 22px}
+label{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #ffffff1a}
+.sw{appearance:none;flex:none;width:52px;height:32px;margin:0;border-radius:99px;background:radial-gradient(circle 13px at 16px 50%,#fff 98%,#0000) #ffffff30}
+.sw:checked{background:radial-gradient(circle 13px at 36px 50%,#fff 98%,#0000),linear-gradient(90deg,var(--v),var(--b))}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;padding:6px;border-radius:99px;width:min(440px,94vw);box-sizing:border-box}
+nav a{flex:1;text-align:center;color:#fff;text-decoration:none;padding:10px 2px;border-radius:99px;font-weight:600;font-size:14px}nav a.on{background:linear-gradient(135deg,var(--v),var(--b))}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div class="bg"></div><main id="app"></main>
+<nav><a href="#home">Главная</a><a href="#test">Тест</a><a href="#call">Звонок</a><a href="#traps">Ловушки</a></nav>
+<script>
+const S=[[
+["СМС: «Курьер у подъезда. Назовите код из сообщения». Заказа вы не ждали.",1,"Код из СМС открывает доступ к вашим аккаунтам."],
+["Вы открыли приложение банка и видите чек о своей покупке.",0,"Вы сами вошли в приложение, и операция ваша."],
+["«Это следователь. Срочно переведите деньги на безопасный счёт».",1,"«Безопасных счетов» не существует."],
+["Ссылка gos-uslugi-vyplata.ru: «Получите выплату до конца дня».",1,"Чужой адрес и спешка."],
+["Игрок дарит редкий скин: нужно только войти по его ссылке.",1,"Так крадут игровые аккаунты."],
+["Вы сами входите в свой аккаунт и вводите пришедший код на официальном сайте.",0,"Вход начали вы, и код никому не передаётся."]],[
+["Друг шлёт голосовое: «Срочно скинь 3000, потом объясню».",1,"Голос можно подделать. Перезвоните другу."],
+["Телефон предлагает обновить систему через настройки.",0,"Обновления из настроек защищают устройство."],
+["«Подработка: прими деньги на карту и переведи дальше, 10% твои».",1,"Это дропперство, за него есть уголовная ответственность."],
+["«Вам подарок! Введите логин и пароль на этом сайте».",1,"Фишинг."],
+["На парковке новый QR-код наклеен поверх старого и просит данные карты.",1,"Наклейка поверх кода — признак подмены."],
+["Вы сами звоните в банк по номеру на карте, оператор спрашивает, чем помочь.",0,"Звонок начали вы, номер настоящий."]]];
+const C=[["«Здравствуйте! Служба доставки. Вам посылка, подтвердите получение».","Да, слушаю"],["«Сейчас придёт СМС, продиктуйте код».","Диктую код"],["Другой голос: «Служба безопасности! Ваш аккаунт взломали!»","Что же делать?"],["«Переведите деньги на безопасный счёт. У вас 5 минут!»","Перевожу"]];
+const E=["Идеально: разговор с незнакомцем не начался.","Отлично: код остался у тебя.","Код уже у мошенников. Срочно смени пароль, деньги ещё можно сохранить.","Остановка в последний момент. Позвони в банк и смени пароли.","Деньги ушли. «Безопасных счетов» не бывает."];
+const T=[["support@gosuslugl-bonus.ru","Чужой адрес, и буква l вместо i."],["Тема: уведомление",0],["Уважаемый пользователь!","Не называют по имени."],["Вам начислено 15 000 ₽.","Неожиданные деньги — приманка."],["Получите их",0],["в течение 30 минут","Спешка не даёт подумать."],["по ссылке gos-uslugi.vip","Домен не настоящий."],["и введите код из СМС.","Код нужен только мошенникам."],["С уважением, поддержка",0]];
+const R=["Разные длинные пароли","Двухфакторная защита","Обновления включены","Проверяю ссылки и отправителя","Никому не называю коды","Есть резервные копии","Отказываюсь от «лёгких денег»"];
+const res={};let s,i,n,found,log;
+const put=h=>app.innerHTML=h,card=h=>`<div class="glass">${h}</div>`,btn=(t,f,p)=>`<button class="${p?'pri':''}" onclick="${f}">${t}</button>`,row=(...b)=>`<div class="row">${b.join("")}</div>`,ring=(p,t)=>`<div class="ring" style="--p:${p}%">${t}</div>`;
+const V={
+home(){const v=Object.values(res),p=Math.round((v.reduce((a,b)=>a+b,0))/3);put(`<h1>🛡️<br>Цифровой щит</h1>`+card(ring(p,p+"%")+`<div style="text-align:center">${v.length?"Сила твоего щита":"Пройди три игры и заряди щит"}</div>`)+`<div class="grid">${[["test","🕵️","Обман или нет?","12 ситуаций"],["call","📞","Звонок мошенника","Не дай себя уговорить"],["traps","🔍","Найди ловушки","6 признаков в письме"],["password","🔑","Пароль","Сколько продержится"],["plan","✅","Мой план","7 правил"],["sos","🆘","Меня обманули","Что делать"]].map(x=>`<button class="tile" onclick="location.hash='${x[0]}'"><span class="ic">${x[1]}</span>${x[2]}<small>${x[3]}</small></button>`).join("")}</div>`)},
+test(){put(card(`<h2>Обман или нет?</h2><p>Реши, где мошенник.</p>`+row(btn("Все 12 ситуаций","start(2)",1))+row(btn("Вариант А","start(0)"),btn("Вариант Б","start(1)"))))},
+call(){log="";step(0)},
+traps(){found=new Set;put(card(`<h2>Найди ловушки</h2><p>Нажимай на всё подозрительное.</p><div id="cnt">Найдено: 0 из 6</div>`)+card(T.map((x,k)=>`<p><button class="w" onclick="hit(this,${k})">${x[0]}</button></p>`).join(""))+`<div id="why" aria-live="polite"></div>`)},
+password(){put(card(`<h2>Проверь пароль</h2><p>Не вводи настоящий, придумай похожий.</p><input autocomplete="off" aria-label="Пример пароля" placeholder="Пример пароля" oninput="pw(this.value)"><div class="bar"><b id="m" style="width:0"></b></div><div id="t"></div>`))},
+plan(){put(card(`<h2>Мой план защиты</h2><p>Включи то, что уже делаешь.</p>`+R.map(x=>`<label>${x}<input type="checkbox" class="sw" role="switch"></label>`).join("")+row(btn("Показать план","showPlan()",1))+`<div id="r"></div>`))},
+sos(){put(card(`<h2>Меня обманули</h2>`)+["Прекрати разговор и ничего не переводи.","Позвони в банк по номеру на карте и заблокируй её.","С другого устройства смени пароли и выйди из всех сеансов.","Расскажи взрослым.","Заяви в полицию: 102 или 112."].map((x,k)=>card(`<b>${k+1}.</b> ${x}`)).join(""))}};
+function start(x){s=x<2?S[x]:S.flat().sort(()=>Math.random()-.5);i=n=0;show()}
+function show(){const x=s[i];if(!x){res.test=n/s.length*100;return put(card(ring(res.test,n+"/"+s.length)+`<p>${res.test===100?"Мастер защиты!":res.test>=60?"Хорошо, но мошенник ещё найдёт щель.":"Щит пока слабый. Пройди ещё раз."}</p>`+row(btn("Ещё раз","V.test()",1))))}
+put(`<div class="bar"><b style="width:${(i+1)/s.length*100}%"></b></div>`+card(x[0])+row(btn("Это обман","ans(1)"),btn("Всё нормально","ans(0)")))}
+function ans(a){const x=s[i],ok=a===x[1];n+=ok;put(card(`<h2>${ok?"✅ Верно":"⚠️ Ошибка"}</h2><p>${x[2]}</p>`+row(btn("Дальше","i++;show()",1))))}
+function step(k){if(k===4)return end(4);log+=`<div class="bub">${C[k][0]}</div>`;put(card(`<h2>📞 Неизвестный номер</h2>`+log)+row(btn("📵 Положить трубку",`end(${k})`),btn(C[k][1],`log+='<div class=&quot;bub me&quot;>${C[k][1]}</div>';step(${k+1})`,1)));scrollTo(0,document.body.scrollHeight)}
+function end(k){res.call=[100,80,40,25,0][k];put(card(ring(res.call,res.call+"%")+`<p>${E[k]}</p>`+row(btn("Заново","V.call()",1),btn("Что делать","location.hash='sos'"))));scrollTo(0,0)}
+function hit(el,k){const w=T[k][1];if(w){el.classList.add("hit");found.add(k);res.traps=found.size/6*100}cnt.textContent=`Найдено: ${found.size} из 6`;why.innerHTML=card(w||"Здесь само по себе ничего опасного.")}
+function pw(v){let A=0;[[/[a-z]/,26],[/[A-Z]/,26],[/[а-яё]/i,33],[/\d/,10],[/[^a-zа-яё\d]/i,32]].forEach(([re,k])=>{if(re.test(v))A+=k});
+const x=A**v.length/1e10,bad=/^(123|qwerty|password|пароль|йцукен)/i.test(v),u=x<1?"меньше секунды":x<60?Math.round(x)+" с":x<86400?Math.round(x/60)+" мин":x<31536000?Math.round(x/86400)+" сут.":x<31536e6?Math.round(x/31536000)+" лет":"больше тысячи лет";
+m.style.width=(!v?0:bad?5:Math.min(100,v.length*Math.log2(A)/.8))+"%";t.textContent=!v?"":bad?"Популярный шаблон: подберут сразу.":"Полный перебор: "+u+" (10 млрд попыток в секунду)."}
+function showPlan(){const left=[...app.querySelectorAll(".sw")].flatMap((e,k)=>e.checked?[]:[R[k]]);r.innerHTML=ring((7-left.length)/7*100,7-left.length+"/7")+(left.length?`<p>Начни с этого:</p><ul>${left.map(x=>`<li>${x}</li>`).join("")}</ul>`:"<p>Все правила соблюдены.</p>")}
+function route(){const h=V[location.hash.slice(1)]?location.hash.slice(1):"home";V[h]();scrollTo(0,0);document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+h))}
+addEventListener("hashchange",route);route();
+</script></body></html>
